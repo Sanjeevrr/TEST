@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JS Tasks with Input & Buttons</title>
+</head>
+<body>
+<h1>JavaScript Tasks</h1>
+
+<!-- 1 Reverse a String -->
+<div class="task">
+    <h3>1. Reverse a String</h3>
+    <input id="revInput" placeholder="Enter text" />
+    <button onclick="reverseStr()">Reverse</button>
+    <p id="revOut"></p>
+</div>
+
+<!-- 2 Count Vowels -->
+<div class="task">
+    <h3>2. Count Vowels</h3>
+    <input id="vowelInput" placeholder="Enter text" />
+    <button onclick="countVowels()">Count</button>
+    <p id="vowelOut"></p>
+</div>
+
+<!-- 3 Longest Word -->
+<div class="task">
+    <h3>3. Longest Word</h3>
+    <input id="longInput" placeholder="Enter a sentence" />
+    <button onclick="longestWord()">Find</button>
+    <p id="longOut"></p>
+</div>
+
+<!-- 4 Palindrome Check -->
+<div class="task">
+    <h3>4. Palindrome Check</h3>
+    <input id="palInput" placeholder="Enter text" />
+    <button onclick="checkPalindrome()">Check</button>
+    <p id="palOut"></p>
+</div>
+
+<!-- 5 Remove Duplicates -->
+<div class="task">
+    <h3>5. Remove Duplicates</h3>
+    <input id="dupInput" placeholder="Enter numbers comma separated" />
+    <button onclick="removeDups()">Remove</button>
+    <p id="dupOut"></p>
+</div>
+
+<!-- 6 Second Largest -->
+<div class="task">
+    <h3>6. Find Second Largest Number</h3>
+    <input id="secondInput" placeholder="Enter numbers comma separated" />
+    <button onclick="secondLargest()">Find</button>
+    <p id="secondOut"></p>
+</div>
+
+<!-- 7 Character Frequency -->
+<div class="task">
+    <h3>7. Character Frequency</h3>
+    <input id="freqInput" placeholder="Enter a word" />
+    <button onclick="charFreq()">Count</button>
+    <p id="freqOut"></p>
+</div>
+
+<!-- 8 Sum of Digits -->
+<div class="task">
+    <h3>8. Sum of Digits</h3>
+    <input id="sumInput" placeholder="Enter a number" />
+    <button onclick="sumDigits()">Sum</button>
+    <p id="sumOut"></p>
+</div>
+
+<!-- 9 Sort Words -->
+<div class="task">
+    <h3>9. Sort Words Alphabetically</h3>
+    <input id="sortInput" placeholder="Enter words" />
+    <button onclick="sortWords()">Sort</button>
+    <p id="sortOut"></p>
+</div>
+
+<!-- 10 Missing Number -->
+<div class="task">
+    <h3>10. Missing Number in Array</h3>
+    <input id="missInput" placeholder="Enter numbers comma separated" />
+    <button onclick="missingNum()">Find</button>
+    <p id="missOut"></p>
+</div>
+
+<script>
+function reverseStr() {
+    const str = document.getElementById("revInput").value;
+    document.getElementById("revOut").innerText = str.split("").reverse().join("");
+}
+
+function countVowels() {
+    const str = document.getElementById("vowelInput").value.toLowerCase();
+    const count = (str.match(/[aeiou]/g) || []).length;
+    document.getElementById("vowelOut").innerText = count;
+}
+
+function longestWord() {
+    const words = document.getElementById("longInput").value.split(" ");
+    let longest = "";
+    for (let w of words) if (w.length > longest.length) longest = w;
+    document.getElementById("longOut").innerText = longest;
+}
+
+function checkPalindrome() {
+    const str = document.getElementById("palInput").value;
+    const rev = str.split("").reverse().join("");
+    document.getElementById("palOut").innerText = (str === rev);
+}
+
+function removeDups() {
+    const arr = document.getElementById("dupInput").value.split(",").map(Number);
+    const unique = [...new Set(arr)];
+    document.getElementById("dupOut").innerText = JSON.stringify(unique);
+}
+
+function secondLargest() {
+    let arr = document.getElementById("secondInput").value.split(",").map(Number);
+    arr = [...new Set(arr)].sort((a,b) => b-a);
+    document.getElementById("secondOut").innerText = arr[1];
+}
+
+function charFreq() {
+    const str = document.getElementById("freqInput").value;
+    let freq = {};
+    for (let ch of str) freq[ch] = (freq[ch] || 0) + 1;
+    document.getElementById("freqOut").innerText = JSON.stringify(freq);
+}
+
+function sumDigits() {
+    const num = document.getElementById("sumInput").value;
+    let sum = 0;
+    for (let ch of num) sum += Number(ch);
+    document.getElementById("sumOut").innerText = sum;
+}
+
+function sortWords() {
+    const words = document.getElementById("sortInput").value.split(" ").sort();
+    document.getElementById("sortOut").innerText = words.join(" ");
+}
+
+function missingNum() {
+    const arr = document.getElementById("missInput").value.split(",").map(Number);
+    const N = Math.max(...arr);
+    const expected = N * (N + 1) / 2;
+    const actual = arr.reduce((a,b)=>a+b,0);
+    document.getElementById("missOut").innerText = expected - actual;
+}
+</script>
+
+</body>
+</html>

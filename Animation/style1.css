@@ -1,0 +1,239 @@
+/* 🌐 Base Reset and Body Setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+}
+
+/* 🧭 Header Section */
+.back {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  width: 100px;
+  height: 75px;
+}
+
+.search {
+  padding: 8px 15px;
+  width: 300px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.sign {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sign:hover {
+  background-color: #0056b3;
+}
+
+/* 🔗 Navigation Bar */
+.navi {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.nav1 {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav1:hover {
+  color: #00aaff;
+}
+
+/* 💙 Offer Bar */
+.blue {
+  background-color: #007bff;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* 🖼️ Card Container (img, img1, img2) */
+.img,
+.img1,
+.img2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 30px;
+  background-color: #f8f9fa;
+}
+
+/* 🧩 Individual Card Styling */
+.card {
+  background-color: white;
+  width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 15px 0 8px;
+  color: #333;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+  padding: 0 15px 15px;
+}
+
+.card button {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.card button:hover {
+  background-color: #0056b3;
+}
+
+/* 🖥️ Desktop View (Default)
+   - 3 cards per row handled automatically by flex
+*/
+
+/* 💻 Tablet View: max-width 992px
+   - Show 2 cards per row
+   - Adjust padding & font size
+*/
+@media (max-width: 992px) {
+  .back {
+    padding: 10px 20px;
+  }
+
+  .search {
+    width: 250px;
+  }
+
+  .nav {
+    gap: 25px;
+  }
+
+  .card {
+    width: 45%; /* 2 per row */
+  }
+
+  .img,
+  .img1,
+  .img2 {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+}
+
+/* 📱 Mobile View: max-width 600px
+   - Navbar stacked vertically
+   - 1 card per row
+   - Reduced padding & font size
+*/
+@media (max-width: 600px) {
+  /* Header */
+  .back {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .search {
+    width: 90%;
+  }
+
+  .sign {
+    padding: 6px 15px;
+    font-size: 14px;
+  }
+
+  /* Navbar stacked */
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .nav1 {
+    font-size: 14px;
+  }
+
+  /* Cards */
+  .card {
+    width: 90%; /* 1 per row */
+  }
+
+  .img,
+  .img1,
+  .img2 {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+  }
+
+  .card p {
+    font-size: 12px;
+  }
+
+  .blue {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
